@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Draft Order</title>
+	<style>
+		:root {
+			--background: #ffffff;
+			--text: #111111;
+			--card: #f3f3f3;
+			--border: #d9d9d9;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px;
+			background: var(--background);
+			color: var(--text);
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		main {
+			width: min(100%, 560px);
+			text-align: center;
+		}
+
+		h1 {
+			margin: 0 0 20px;
+			font-size: clamp(2rem, 5vw, 3rem);
+			letter-spacing: 0.04em;
+		}
+
+		ol {
+			margin: 0;
+			padding: 0;
+			list-style-position: inside;
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 18px;
+			overflow: hidden;
+		}
+
+		li {
+			padding: 16px 12px;
+			font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+			font-weight: 600;
+		}
+
+		li + li {
+			border-top: 1px solid var(--border);
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Draft Order</h1>
+		<ol>
+			<li>Jesse</li>
+			<li>Nick</li>
+			<li>Matt</li>
+			<li>Alex</li>
+			<li>Brendan</li>
+			<li>Drew</li>
+			<li>Michael</li>
+			<li>Harrison</li>
+			<li>Morrissey</li>
+			<li>Adam</li>
+			<li>Jack</li>
+			<li>Stephen</li>
+		</ol>
+	</main>
+	<script>
+		(function () {
+			var darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+			var root = document.documentElement;
+
+			function applyTheme(isDarkMode) {
+				if (isDarkMode) {
+					root.style.setProperty('--background', '#121212');
+					root.style.setProperty('--text', '#f5f5f5');
+					root.style.setProperty('--card', '#1d1d1d');
+					root.style.setProperty('--border', '#343434');
+					return;
+				}
+
+				root.style.setProperty('--background', '#ffffff');
+				root.style.setProperty('--text', '#111111');
+				root.style.setProperty('--card', '#f3f3f3');
+				root.style.setProperty('--border', '#d9d9d9');
+			}
+
+			applyTheme(darkModeQuery.matches);
+
+			if (typeof darkModeQuery.addEventListener === 'function') {
+				darkModeQuery.addEventListener('change', function (event) {
+					applyTheme(event.matches);
+				});
+			} else if (typeof darkModeQuery.addListener === 'function') {
+				darkModeQuery.addListener(function (event) {
+					applyTheme(event.matches);
+				});
+			}
+		}());
+	</script>
+</body>
+</html>
